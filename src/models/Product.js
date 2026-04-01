@@ -45,7 +45,7 @@ const Product = {
     return result.rows[0];
   },
 
-  // Reduce product stock (for sales)
+  // Reduce product stock
   async reduceStock(productId, quantitySold) {
     await pool.query(
       'UPDATE products SET quantity_in_stock = quantity_in_stock - $1 WHERE id = $2',

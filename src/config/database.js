@@ -13,14 +13,9 @@ const pool = new Pool({
 const testConnection = async () => {
   try {
     const client = await pool.connect();
-    console.log('Connected to PostgreSQL database successfully');
     client.release();
   } catch (err) {
     console.error('Error connecting to PostgreSQL:', err.message);
-    console.log('Check your:');
-    console.log('PostgreSQL service is running');
-    console.log('Database name is correct');
-    console.log('Username/password in .env file');
   }
 };
 

@@ -47,7 +47,7 @@ const Restock = {
     return result.rows;
   },
 
-  // Get low stock products (below threshold)
+  // Get low stock products 
   async getLowStockProducts(threshold = 10) {
     const result = await pool.query(
       `SELECT p.*, cat.category_name, b.brand_name 

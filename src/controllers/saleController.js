@@ -3,55 +3,64 @@ const Product = require('../models/Product');
 
 const saleController = {
   // Record a new sale 
-  async recordSale(req, res) {
-    try {
-      const { product_id, quantity_sold, selling_price_at_time, customer_id = null } = req.body;
-      
-      // Validate required fields
-      if (!product_id || !quantity_sold || !selling_price_at_time) {
-        return res.status(400).json({
-          success: false,
-          error: 'Product ID, quantity sold, and selling price are required'
-        });
-      }
-      
-      // Check if product exists and has enough stock
-      const product = await Product.findById(product_id);
-      if (!product) {
-        return res.status(404).json({
-          success: false,
-          error: 'Product not found'
-        });
-      }
-      
-      if (product.quantity_in_stock < quantity_sold) {
-        return res.status(400).json({
-          success: false,
-          error: 'Insufficient stock available'
-        });
-      }
-      
-      // Record the sale 
-      const sale = await Sale.create({
-        product_id,
-        quantity_sold,
-        selling_price_at_time,
-        customer_id
-      });
-      
-      res.status(201).json({
-        success: true,
-        saleId: sale.id,
-        message: 'Sale recorded successfully'
-      });
-    } catch (error) {
-      console.error('Error recording sale:', error);
-      res.status(500).json({
+async recordSale(req, res) {
+  try {
+    const { 
+      product_id, 
+      quantity_sold, 
+      selling_price_at_time, 
+      customer_id = null,
+      payment_status = 'cash',
+      amount_paid = 0
+    } = req.body;
+    
+    // Validate required fields
+    if (!product_id || !quantity_sold || !selling_price_at_time) {
+      return res.status(400).json({
         success: false,
-        error: error.message
+        error: 'Product ID, quantity sold, and selling price are required'
       });
     }
-  },
+    
+    // Check if product exists and has enough stock
+    const product = await Product.findById(product_id);
+    if (!product) {
+      return res.status(404).json({
+        success: false,
+        error: 'Product not found'
+      });
+    }
+    
+    if (product.quantity_in_stock < quantity_sold) {
+      return res.status(400).json({
+        success: false,
+        error: 'Insufficient stock available'
+      });
+    }
+    
+    // Record a sale 
+    const sale = await Sale.create({
+      product_id,
+      quantity_sold,
+      selling_price_at_time,
+      customer_id,
+      payment_status,  
+      amount_paid      
+    });
+    
+    res.status(201).json({
+      success: true,
+      saleId: sale.id,
+      message: 'Sale recorded successfully'
+    });
+  } catch (error) {
+    console.error('Error recording sale:', error);
+    res.status(500).json({
+      success: false,
+      error: error.message
+    });
+  }
+},
 
   // Get all sales
   async getAllSales(req, res) {

@@ -29,8 +29,7 @@ const Setting = {
   async get() {
     try {
       let result = await pool.query('SELECT * FROM settings LIMIT 1');
-      
-      // If no settings exist, initialize them
+    
       if (result.rows.length === 0) {
         const newSettings = await this.initialize();
         return newSettings;
@@ -53,7 +52,6 @@ const Setting = {
       owner_name
     } = settingsData;
 
-    // First ensure settings exist
     await this.get();
 
     const result = await pool.query(

@@ -5,6 +5,7 @@ require('dotenv').config();
 
 // Import routes
 const authRoutes = require('./routes/auth');
+const authMiddleware = require('./middleware/auth');
 const productRoutes = require('./routes/productRoutes');
 const categoryRoutes = require('./routes/categoryRoutes');
 const brandRoutes = require('./routes/brandRoutes');
@@ -14,6 +15,7 @@ const expenseRoutes = require('./routes/expenseRoutes');
 const restockRoutes = require('./routes/restockRoutes');
 const settingRoutes = require('./routes/settingRoutes');
 const reportRoutes = require('./routes/reportRoutes');
+const creditRoutes = require('./routes/creditRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -24,6 +26,8 @@ app.use(express.json());
 
 // Routes
 app.use('/api/auth', authRoutes);
+app.use('/api/auth/profile', authMiddleware);
+app.use('/api/auth/change-password', authMiddleware);
 app.use('/api/products', productRoutes); 
 app.use('/api/categories', categoryRoutes);
 app.use('/api/brands', brandRoutes);
@@ -33,6 +37,7 @@ app.use('/api/expenses', expenseRoutes);
 app.use('/api/restocks', restockRoutes);
 app.use('/api/settings', settingRoutes);
 app.use('/api/reports', reportRoutes);
+app.use('/api/credit', creditRoutes);
 
 
 app.get('/', (req, res) => {
@@ -61,7 +66,7 @@ app.get('/test-db', async (req, res) => {
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
   console.log(`Available APIs:`);
-   console.log(`- Auth: http://localhost:${PORT}/api/auth`);
+  console.log(`- Auth: http://localhost:${PORT}/api/auth`);
   console.log(`- Products: http://localhost:${PORT}/api/products`);
   console.log(`- Categories: http://localhost:${PORT}/api/categories`);
   console.log(`- Brands: http://localhost:${PORT}/api/brands`);
@@ -71,4 +76,5 @@ app.listen(PORT, () => {
   console.log(`- Restocks: http://localhost:${PORT}/api/restocks`);
   console.log(`- Settings: http://localhost:${PORT}/api/settings`);
   console.log(`- Reports: http://localhost:${PORT}/api/reports`);
+  console.log(`- Credits: http://localhost:${PORT}/api/credit`);
 });

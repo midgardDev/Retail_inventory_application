@@ -1,0 +1,22 @@
+node_modules/
+package-lock.json
+.env
+.env.local
+.env.production
+logs/
+.log
+npm-debug.log*
+OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.swp
+.swo
+.pm2/
+.sqlite
+.db
+.sql
+.tmp
+.temp

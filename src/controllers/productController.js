@@ -123,7 +123,7 @@ const productController = {
     }
   },
 
-  // Reduce product stock (for sales - internal use)
+  // Reduce product stock 
   async reduceStock(req, res) {
     try {
       const { id } = req.params;

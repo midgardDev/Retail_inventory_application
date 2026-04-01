@@ -51,6 +51,18 @@ const Expense = {
     };
   },
 
+  async update(expenseId, expenseData) {
+      const { reason, amount } = expenseData;
+      const result = await pool.query(
+        `UPDATE expenses 
+        SET reason = $1, amount = $2
+        WHERE id = $3 
+        RETURNING *`,
+        [reason, amount, expenseId]
+      );
+      return result.rows[0];
+    },
+
   // Delete expense
   async delete(expenseId) {
     await pool.query('DELETE FROM expenses WHERE id = $1', [expenseId]);

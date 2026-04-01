@@ -82,6 +82,52 @@ const expenseController = {
     }
   },
 
+  // Update expense
+  async updateExpense(req, res) {
+    try {
+      const { id } = req.params;
+      const { reason, amount } = req.body;
+
+      // Check if expense exists
+      const existingExpense = await Expense.findById(id);
+      if (!existingExpense) {
+        return res.status(404).json({
+          success: false,
+          error: 'Expense not found'
+        });
+      }
+
+      // Validate input
+      if (!reason || !amount) {
+        return res.status(400).json({
+          success: false,
+          error: 'Reason and amount are required'
+        });
+      }
+
+      if (amount <= 0) {
+        return res.status(400).json({
+          success: false,
+          error: 'Amount must be greater than 0'
+        });
+      }
+
+      const updatedExpense = await Expense.update(id, { reason, amount });
+      
+      res.json({
+        success: true,
+        expense: updatedExpense,
+        message: 'Expense updated successfully'
+      });
+    } catch (error) {
+      console.error('Error updating expense:', error);
+      res.status(500).json({
+        success: false,
+        error: error.message
+      });
+    }
+  },
+
   // Delete expense
   async deleteExpense(req, res) {
     try {
